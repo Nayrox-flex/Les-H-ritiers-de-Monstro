@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Découvrez Les Héritiers de Monstro, l'équipe du lycée polyvalent Marcel Dassault engagée dans Course en Cours.">
+  <meta name="theme-color" content="#061725">
+  <title>Les Héritiers de Monstro — Course en Cours</title>
+  <style>
+    :root {
+      --navy:#061725; --deep:#091f30; --panel:#102d40; --blue:#147d9b;
+      --cyan:#57d5df; --ice:#e8f7f8; --muted:#a9c1ca; --line:rgba(177,225,232,.16);
+      --white:#f5fbfc; --gold:#f3bd65;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:82px}
+    body{margin:0;background:var(--navy);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(6,23,37,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.04em}
+    .brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#45d0d9,#126b8a);display:grid;place-items:center;box-shadow:0 8px 26px #0a8aa344}
+    .brand-mark svg{width:29px}
+    .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.18em;font-weight:700}
+    .nav-links{display:flex;align-items:center;gap:22px;font-size:13px;font-weight:700;color:#c5d9de}
+    .nav-links a{transition:color .2s}
+    .nav-links a:hover,.nav-links a.active{color:var(--cyan)}
+    .menu-btn{display:none;border:1px solid var(--line);background:var(--panel);color:white;border-radius:10px;padding:8px 12px}
+    .hero{position:relative;overflow:hidden;padding:92px 0 84px;background:
+      radial-gradient(ellipse at 75% 42%,rgba(21,131,160,.28),transparent 40%),
+      linear-gradient(130deg,#061725 5%,#0a293d 62%,#0b4054 100%)}
+    .hero:after{content:"";position:absolute;inset:auto -10% -180px -10%;height:280px;border-radius:50%;border-top:1px solid #58d5df44;box-shadow:0 -22px 0 -21px #58d5df33,0 -48px 0 -47px #58d5df22;transform:rotate(-5deg)}
+    .hero-grid{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:38px;position:relative;z-index:1}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:850}
+    .eyebrow:before{content:"";width:26px;height:2px;background:var(--cyan)}
+    h1{font-size:clamp(42px,6.2vw,76px);line-height:.98;letter-spacing:-.055em;margin:20px 0}
+    h1 span{color:var(--cyan)}
+    .lead{max-width:570px;color:#c0d5dc;font-size:17px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border-radius:999px;font-weight:800;font-size:13px;transition:transform .2s,background .2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--cyan);color:#06202d}
+    .btn-secondary{border:1px solid #8ccbd366;color:#e8f7f8}
+    .hero-art{min-height:360px;display:grid;place-items:center;position:relative}
+    .orb{position:absolute;width:min(410px,90%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#1b7189 0,#0d4059 48%,#082638 72%);border:1px solid #8be6ec33;box-shadow:inset 0 0 70px #49d5df22,0 30px 80px #020b13aa}
+    .whale{position:relative;width:min(500px,110%);z-index:1;filter:drop-shadow(0 22px 20px #020b1388);transform:rotate(-7deg)}
+    .hero-tag{position:absolute;bottom:22px;right:2%;z-index:2;padding:12px 16px;border:1px solid #8be6ec44;background:#061725bb;backdrop-filter:blur(8px);border-radius:14px;font-size:11px;letter-spacing:.12em;font-weight:800;color:#d9f8fa}
+    section{padding:82px 0}
+    .section-head{max-width:650px;margin-bottom:34px}
+    .kicker{color:var(--cyan);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:850}
+    h2{font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-.04em;margin:10px 0 13px}
+    .section-head p{color:var(--muted);margin:0}
+    .intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+    .panel{background:linear-gradient(145deg,#102d40,#0b2435);border:1px solid var(--line);border-radius:22px;padding:28px}
+    .panel p{color:var(--muted);margin-bottom:0}
+    .statline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+    .stat{padding:16px;border-radius:15px;background:#071c2a;border:1px solid var(--line)}
+    .stat strong{display:block;font-size:24px;color:var(--cyan)}
+    .stat span{font-size:11px;color:var(--muted)}
+    .quote{display:flex;flex-direction:column;justify-content:space-between;min-height:220px;background:linear-gradient(145deg,#0f5267,#0b2a3c)}
+    .quote blockquote{margin:0;font-size:25px;line-height:1.25;font-weight:800;letter-spacing:-.03em}
+    .quote small{color:#c4e7e9;letter-spacing:.12em;text-transform:uppercase;font-size:10px;font-weight:800}
+    .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .member{padding:22px;border-radius:18px;background:var(--deep);border:1px solid var(--line)}
+    .member .number{width:38px;height:38px;border-radius:12px;background:#123d50;color:var(--cyan);display:grid;place-items:center;font-weight:900;margin-bottom:20px}
+    .member h3{margin:0;font-size:19px}
+    .member p{margin:6px 0 0;color:var(--muted);font-size:13px}
+    .note{font-size:12px;color:#8daab4;margin-top:14px}
+    .project-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:stretch}
+    .project-visual{min-height:310px;border-radius:22px;overflow:hidden;background:
+      radial-gradient(ellipse at 50% 70%,#1b7990 0,transparent 50%),
+      repeating-radial-gradient(ellipse at 50% 110%,transparent 0 22px,#65dbe022 23px 24px),
+      linear-gradient(145deg,#0d3449,#061725);display:grid;place-items:center;border:1px solid var(--line)}
+    .project-visual svg{width:86%;max-width:440px}
+    .steps{display:grid;gap:13px;margin-top:22px}
+    .step{display:flex;gap:14px;align-items:flex-start}
+    .step b{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#16465a;color:var(--cyan);font-size:12px}
+    .step strong{display:block}
+    .step span{font-size:13px;color:var(--muted)}
+    .vehicle-card{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;padding:30px;border-radius:24px;background:linear-gradient(120deg,#0d354a,#102a3a);border:1px solid var(--line)}
+    .vehicle-card h3{font-size:27px;margin:0 0 8px}
+    .vehicle-card p{color:var(--muted)}
+    .vehicle-art svg{width:100%;filter:drop-shadow(0 16px 18px #020b1388)}
+    .specs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+    .specs span{padding:8px 11px;border:1px solid #8be6ec33;border-radius:999px;color:#d4eef0;font-size:11px;font-weight:700}
+    .partner-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .partner{min-height:135px;border:1px dashed #5e8b99;border-radius:18px;display:grid;place-items:center;text-align:center;padding:20px;color:#b8cbd1;background:#0a2030}
+    .partner strong{display:block;color:var(--white);font-size:14px}
+    .partner span{font-size:11px}
+    .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .news{border-radius:18px;overflow:hidden;background:#0c2638;border:1px solid var(--line)}
+    .news-top{height:125px;background:radial-gradient(circle at 70% 30%,#24869b,#0d3a50 55%,#071725);display:grid;place-items:center;color:#8de7eb;font-size:34px}
+    .news-body{padding:20px}
+    .news small{color:var(--cyan);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+    .news h3{margin:8px 0;font-size:17px}
+    .news p{margin:0;color:var(--muted);font-size:13px}
+    .cta{padding:38px;border-radius:24px;background:linear-gradient(110deg,#0f6278,#0b3145);display:flex;justify-content:space-between;align-items:center;gap:24px}
+    .cta h2{font-size:30px;margin:0 0 8px}
+    .cta p{margin:0;color:#d0e9eb}
+    footer{padding:30px 0;border-top:1px solid var(--line);color:#91aeb8;font-size:12px}
+    .footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    @media(max-width:850px){.nav-links{display:none;position:absolute;top:76px;left:0;right:0;padding:18px 22px 24px;background:#061725;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.nav-links.open{display:flex}.menu-btn{display:block}.hero-grid,.intro-grid,.project-grid,.vehicle-card{grid-template-columns:1fr}.hero{padding-top:64px}.hero-art{min-height:290px}.team-grid{grid-template-columns:repeat(2,1fr)}.partner-grid,.news-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:520px){.wrap{width:min(100% - 28px,1160px)}section{padding:60px 0}.hero{padding-bottom:55px}.hero-art{min-height:235px}.team-grid,.partner-grid,.news-grid{grid-template-columns:1fr}.statline{grid-template-columns:1fr 1fr}.panel{padding:22px}.cta{padding:26px;align-items:flex-start;flex-direction:column}.brand{font-size:12px}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#accueil" aria-label="Les Héritiers de Monstro, accueil">
+      <span class="brand-mark"><svg viewBox="0 0 64 42" aria-hidden="true"><path d="M5 25C16 9 39 5 54 15c-5 2-8 5-10 9 7 0 11 4 14 9-9-3-16-3-24 0C22 39 10 34 5 25Z" fill="#062536"/><path d="M17 25c9-7 21-8 31-4" fill="none" stroke="#dffbfc" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <span>LES HÉRITIERS DE MONSTRO<small>COURSE EN COURS · MARCEL DASSAULT</small></span>
+    </a>
+    <button class="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false">Menu ☰</button>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#accueil">Accueil</a><a href="#equipe">Notre équipe</a><a href="#projet">Notre projet</a><a href="#vehicule">Notre véhicule</a><a href="#partenaires">Partenaires</a><a href="#actualites">Actualités</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="accueil">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Lycée polyvalent Marcel Dassault · Course en Cours</div>
+        <h1>Une équipe.<br>Un océan.<br><span>Une course.</span></h1>
+        <p class="lead">Nous sommes Les Héritiers de Monstro. Inspirés par la puissance et le mystère de la baleine de Pinocchio, nous imaginons et préparons notre voiture télécommandée pour relever le défi Course en Cours.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#projet">Découvrir le projet ↗</a><a class="btn btn-secondary" href="#equipe">Rencontrer l'équipe</a></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration stylisée d'une baleine">
+        <div class="orb"></div>
+        <svg class="whale" viewBox="0 0 620 390" role="img" aria-label="Baleine stylisée surgissant de l'océan">
+          <defs><linearGradient id="whaleBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8ce5e8"/><stop offset=".45" stop-color="#287f9b"/><stop offset="1" stop-color="#0b344c"/></linearGradient><linearGradient id="belly" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4ffff"/><stop offset="1" stop-color="#77cbd5"/></linearGradient></defs>
+          <path d="M83 218C104 119 239 70 370 95c72 14 121 51 146 99 24 46 7 91-37 111-53 24-105 2-143-20-64 45-170 46-231 9-29-18-43-44-22-76Z" fill="url(#whaleBody)" stroke="#a9f4f2" stroke-opacity=".5" stroke-width="3"/>
+          <path d="M491 194c42-34 74-44 98-30-18 17-28 35-30 55 19 10 30 25 36 44-35-9-67-18-103-13" fill="#17627d" stroke="#a9f4f2" stroke-opacity=".45" stroke-width="3"/>
+          <path d="M112 231c81 58 202 63 294 12-36 57-119 88-206 62-47-14-79-39-88-74Z" fill="url(#belly)" opacity=".9"/>
+          <path d="M295 105c-2-29 12-50 30-62-4 22 3 35 18 45" fill="none" stroke="#8ce5e8" stroke-width="9" stroke-linecap="round"/>
+          <path d="M324 87c14-25 34-32 54-34-12 17-16 30-13 45" fill="none" stroke="#57d5df" stroke-width="7" stroke-linecap="round"/>
+          <path d="M190 185c20-12 43-14 65-7" fill="none" stroke="#d9ffff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+          <circle cx="163" cy="204" r="7" fill="#061725"/><circle cx="165" cy="202" r="2" fill="#fff"/>
+          <path d="M203 255c31 14 64 16 96 7" fill="none" stroke="#0a4058" stroke-width="4" stroke-linecap="round"/>
+          <path d="M100 306c85 25 171 26 259 2M65 329c80 22 151 24 224 11" fill="none" stroke="#65dbe0" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <div class="hero-tag">INSPIRÉS PAR MONSTRO · PROPULSÉS PAR L'ÉQUIPE</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap intro-grid">
+      <div class="panel">
+        <div class="kicker">Bienvenue à bord</div><h2>Qui sommes-nous ?</h2>
+        <p>Les Héritiers de Monstro est une équipe du lycée polyvalent Marcel Dassault qui participe au projet Course en Cours. Notre défi : concevoir, préparer et faire évoluer une voiture télécommandée en associant créativité, technique et esprit d'équipe.</p>
+        <div class="statline"><div class="stat"><strong>4</strong><span>coéquipiers</span></div><div class="stat"><strong>1</strong><span>projet commun</span></div><div class="stat"><strong>100%</strong><span>motivation</span></div></div>
+      </div>
+      <div class="panel quote"><blockquote>« Comme Monstro, nous voulons marquer les esprits. À nous d'écrire la suite de l'histoire. »</blockquote><small>La devise des Héritiers de Monstro</small></div>
+    </div>
+  </section>
+
+  <section id="equipe">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">L'équipage</div><h2>Notre équipe</h2><p>Quatre coéquipiers réunis par un même objectif. Cette aventure repose sur l'entraide, les idées et le travail de chacun.</p></div>
+      <div class="team-grid">
+        <article class="member"><div class="number">01</div><h3>Louméo</h3><p>Membre de l'équipe</p></article>
+        <article class="member"><div class="number">02</div><h3>Noé</h3><p>Membre de l'équipe</p></article>
+        <article class="member"><div class="number">03</div><h3>Marlon</h3><p>Membre de l'équipe</p></article>
+        <article class="member"><div class="number">04</div><h3>Gauthier</h3><p>Membre de l'équipe</p></article>
+      </div>
+      <p class="note">Les rôles de chacun pourront être ajoutés lorsque vous les aurez définis.</p>
+    </div>
+  </section>
+
+  <section id="projet" style="background:#081d2b">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">L'aventure</div><h2>Notre projet</h2><p>Course en Cours nous donne l'occasion de travailler comme une véritable équipe de projet : imaginer, concevoir, tester et progresser ensemble.</p></div>
+      <div class="project-grid">
+        <div class="project-visual">
+          <svg viewBox="0 0 500 300" role="img" aria-label="Illustration d'une baleine et de vagues"><path d="M48 174c42-77 162-102 269-60 43 17 74 47 81 80-31 45-88 61-148 45-70 31-157 11-202-25-16-13-18-26 0-40Z" fill="#2a91a8" stroke="#9cecf0" stroke-width="3"/><path d="M388 143c38-24 66-26 88-12-17 13-25 26-26 41 16 8 25 18 31 33-27-8-56-15-86-8" fill="#17617b"/><path d="M80 194c65 41 150 45 235 9-35 49-108 65-174 43-32-11-53-28-61-52Z" fill="#c6f4f1"/><circle cx="100" cy="162" r="6" fill="#062536"/><path d="M45 245c105 30 220 29 326-4M83 270c79 20 154 21 228 3" fill="none" stroke="#72e0e5" stroke-width="5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="panel">
+          <h3 style="margin-top:0;font-size:25px">Du concept à la piste</h3>
+          <p>Notre identité s'inspire de Monstro, la baleine géante de l'univers de Pinocchio. Nous voulons traduire cet imaginaire dans l'apparence de notre véhicule et dans l'identité de notre équipe.</p>
+          <div class="steps">
+            <div class="step"><b>1</b><div><strong>Imaginer</strong><span>Définir notre univers, nos idées et notre objectif.</span></div></div>
+            <div class="step"><b>2</b><div><strong>Concevoir</strong><span>Travailler sur le véhicule, son apparence et ses éléments.</span></div></div>
+            <div class="step"><b>3</b><div><strong>Tester et améliorer</strong><span>Observer les résultats, corriger et progresser en équipe.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vehicule">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">Notre bolide</div><h2>Notre véhicule</h2><p>Une voiture télécommandée au caractère bien trempé, avec une identité inspirée du monde marin.</p></div>
+      <div class="vehicle-card">
+        <div><h3>Une voiture à l'image de Monstro</h3><p>Notre véhicule est au cœur du défi. Son design, ses choix techniques et ses évolutions seront présentés ici au fil de notre travail.</p><div class="specs"><span>Voiture télécommandée</span><span>Projet Course en Cours</span><span>Design inspiré de Monstro</span></div><p class="note">Les caractéristiques techniques et les photos réelles seront ajoutées dès qu'elles seront disponibles.</p></div>
+        <div class="vehicle-art"><svg viewBox="0 0 560 270" role="img" aria-label="Silhouette conceptuelle d'une voiture de course"><defs><linearGradient id="carpaint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9bf1ec"/><stop offset=".45" stop-color="#1685a0"/><stop offset="1" stop-color="#08283d"/></linearGradient></defs><path d="M57 176 91 146l74-15 58-62c12-13 28-19 48-19h87c22 0 42 10 55 28l41 56 48 15 15 27-9 29H65Z" fill="url(#carpaint)" stroke="#baf8f5" stroke-width="3"/><path d="m243 76-51 56h191l-41-55c-8-10-19-15-34-15h-35c-12 0-22 5-30 14Z" fill="#092b40" stroke="#9eeef0" stroke-width="3"/><path d="M74 174h408M115 150l28-5m277 5 29 8" stroke="#d7ffff" stroke-width="4" stroke-linecap="round"/><path d="M248 167c28-14 58-16 87-5" fill="none" stroke="#d8ffff" stroke-width="5" stroke-linecap="round"/><circle cx="155" cy="197" r="34" fill="#04111c" stroke="#8adfe3" stroke-width="7"/><circle cx="155" cy="197" r="13" fill="#8adfe3"/><circle cx="415" cy="197" r="34" fill="#04111c" stroke="#8adfe3" stroke-width="7"/><circle cx="415" cy="197" r="13" fill="#8adfe3"/><path d="M279 95c24-13 46-12 66 3" fill="none" stroke="#57d5df" stroke-width="5" stroke-linecap="round"/><path d="M286 111c16-7 30-7 44 0" fill="none" stroke="#dffbfc" stroke-width="3" stroke-linecap="round"/></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="partenaires" style="background:#081d2b">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">Ils nous accompagnent</div><h2>Nos partenaires</h2><p>Un espace dédié aux entreprises, associations et personnes qui soutiennent notre aventure.</p></div>
+      <div class="partner-grid"><div class="partner"><div><strong>Votre partenaire</strong><span>Logo et présentation à ajouter</span></div></div><div class="partner"><div><strong>Votre partenaire</strong><span>Logo et présentation à ajouter</span></div></div><div class="partner"><div><strong>Vous souhaitez nous soutenir ?</strong><span>Contactez notre équipe via l'établissement</span></div></div></div>
+      <p class="note">Les emplacements sont provisoires : remplacez-les par les vrais noms et logos avec l'accord des partenaires.</p>
+    </div>
+  </section>
+
+  <section id="actualites">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">Le journal de bord</div><h2>Actualités</h2><p>Retrouvez ici les étapes importantes, les essais et les coulisses de notre projet.</p></div>
+      <div class="news-grid">
+        <article class="news"><div class="news-top">✦</div><div class="news-body"><small>Le lancement</small><h3>Notre équipe prend le départ</h3><p>Les Héritiers de Monstro se lancent dans l'aventure Course en Cours.</p></div></article>
+        <article class="news"><div class="news-top">〰</div><div class="news-body"><small>Notre inspiration</small><h3>Dans le sillage de Monstro</h3><p>La baleine de Pinocchio devient le fil conducteur de notre identité.</p></div></article>
+        <article class="news"><div class="news-top">＋</div><div class="news-body"><small>Prochainement</small><h3>Les prochaines étapes</h3><p>Les photos, essais et avancées du véhicule seront publiés ici.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:10px">
+    <div class="wrap"><div class="cta"><div><h2>Suivez notre aventure.</h2><p>De l'idée à la course, l'histoire des Héritiers de Monstro ne fait que commencer.</p></div><a class="btn btn-primary" href="#accueil">Revenir en haut ↑</a></div></div>
+  </section>
+</main>
+<footer><div class="wrap footer-row"><span>© <span id="year"></span> Les Héritiers de Monstro · Course en Cours</span><span>Lycée polyvalent Marcel Dassault</span><span>Site de présentation du projet étudiant</span></div></footer>
+<script>
+  const menuButton = document.querySelector('.menu-btn');
+  const nav = document.querySelector('.nav-links');
+  menuButton.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menuButton.setAttribute('aria-expanded', String(open));
+  });
+  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menuButton.setAttribute('aria-expanded', 'false');
+  }));
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const sections = [...document.querySelectorAll('main section[id]')];
+  const links = [...document.querySelectorAll('.nav-links a')];
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
+      }
+    });
+  }, {rootMargin:'-35% 0px -55% 0px'});
+  sections.forEach(section => observer.observe(section));
+</script>
+</body>
+</html>
